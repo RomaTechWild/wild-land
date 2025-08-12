@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./main.css">
+</head>
+
+<body>
+        <!-- Loader -->
+        <!-- <div class="loader-container" id="loaderContainer">
+            <h1 class="loading-text" id="loadingText">loading 0%</h1>
+            <div class="loader">
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+                <div class="load-square"></div>
+            </div>
+        </div> -->
+          <script>
+        class RealLoader {
+            constructor() {
+                this.loadingText = document.getElementById('loadingText');
+                this.loaderContainer = document.getElementById('loaderContainer');
+                this.totalResources = 0;
+                this.loadedResources = 0;
+                this.isComplete = false;
+                
+                this.init();
+            }
+
+            init() {
+                // Початкове налаштування
+                this.updateProgress(0);
+                
+                // Відслідковування DOM ready стану
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => {
+                        this.startTracking();
+                    });
+                } else {
+                    this.startTracking();
+                }
+            }
+
+            startTracking() {
+                // Отримуємо всі ресурси для завантаження
+                const images = document.querySelectorAll('img');
+                const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+                const scripts = document.querySelectorAll('script[src]');
+                
+                // Підраховуємо загальну кількість ресурсів
+                this.totalResources = images.length + stylesheets.length + scripts.length;
+                
+                // Якщо немає ресурсів, завершуємо відразу
+                if (this.totalResources === 0) {
+                    this.complete();
+                    return;
+                }
+
+                // Відслідковуємо зображення
+                images.forEach(img => {
+                    if (img.complete) {
+                        this.resourceLoaded();
+                    } else {
+                        img.addEventListener('load', () => this.resourceLoaded());
+                        img.addEventListener('error', () => this.resourceLoaded());
+                    }
+                });
+
+                // Відслідковуємо стилі
+                stylesheets.forEach(link => {
+                    if (link.sheet) {
+                        this.resourceLoaded();
+                    } else {
+                        link.addEventListener('load', () => this.resourceLoaded());
+                        link.addEventListener('error', () => this.resourceLoaded());
+                    }
+                });
+
+                // Відслідковуємо скрипти
+                scripts.forEach(script => {
+                    script.addEventListener('load', () => this.resourceLoaded());
+                    script.addEventListener('error', () => this.resourceLoaded());
+                });
+
+                // Встановлюємо таймаут для захисту від зависання
+                setTimeout(() => {
+                    if (!this.isComplete) {
+                        this.complete();
+                    }
+                }, 10000); // 10 секунд максимум
+            }
+
+            resourceLoaded() {
+                if (this.isComplete) return;
+                
+                this.loadedResources++;
+                const progress = Math.round((this.loadedResources / this.totalResources) * 100);
+                this.updateProgress(progress);
+
+                // Якщо всі ресурси завантажені
+                if (this.loadedResources >= this.totalResources) {
+                    this.complete();
+                }
+            }
+
+            updateProgress(percentage) {
+                this.loadingText.textContent = `loading ${percentage}%`;
+            }
+
+            complete() {
+                if (this.isComplete) return;
+                
+                this.isComplete = true;
+                this.updateProgress(100);
+                
+                // Приховуємо лоадер через невелику затримку
+                setTimeout(() => {
+                    this.loaderContainer.classList.add('hidden');
+                }, 500);
+            }
+        }
+
+        // Ініціалізуємо реальний лоадер
+        new RealLoader();
+    </script>
+    <section class="main-block">
+        <img src="./assets/img/cyber waves (5).png" alt="" class="waves-main">
+        <img src="./assets/img/dora (17).png" alt="" class="light-top-main">
+        <img src="./assets/img/code background (7).png" alt="" srcset="" class="code_main">
+        <header>
+            <div class="wrapper-logo">
+                <img src="./assets/img/logo (12).png" alt="logo">
+            </div>
+            <nav>
+                <a href="">Головна</a>
+                <a href="">Про нас</a>
+                <a href="">Наші послуги</a>
+                <a href="">Відгуки</a>
+                <a href="">Контакти</a>
+                <div class="line"></div>
+            </nav>
+            <div class="helper">
+                <div class="language-switcher">
+                    <span>UA</span> <span>|</span> <span>EN</span>
+                </div>
+                <button>Замовити</button>
+            </div>
+        </header>
+        <h1 class="title-creo">
+            wild <span>creo</span>
+        </h1>
+        <div class="main-info">
+            <div class="wrapper-list-info">
+                <div class="list-info">
+          
+                </div>
+            </div>
+            <div class="our-work">
+                <div class="item-info item1">MOTION DESIGN</div>
+                <div class="item-info item2">Android Development</div>
+                <div class="item-info item3">ai content</div>
+                <div class="item-info item4">DIGITAL INNOVATION</div>
+                <div class="item-info item5">IOS DEVELOPMENT</div>
+                <div class="item-info item6">betting</div>
+                <div class="item-info item7">WEB DESIGN</div>
+                <div class="item-info item8">telegram-bots</div>
+                <div class="item-info item9">SOCIAL MEDIA DESIGN</div>
+                <div class="item-info item10">html5</div>
+                <div class="item-info item11">GRAPHIC DESIGN</div>
+                <div class="left-work">
+                    <div class="work-block">
+                        <img src="./assets/img/combo.png" alt="combo" srcset="">
+                    </div>
+                    <div class="work-block">
+                        <img src="./assets/img/combo.png" alt="" srcset="">
+                    </div>
+                </div>
+                <div class="right-work">
+                    <div class="work-block">
+                        <img src="./assets/img/laptop.png" alt="" srcset="">
+                    </div>
+                    <div class="work-block">
+                        <img src="./assets/img/gates.png" alt="" srcset="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <img src="./assets/img/main_deer.png" alt="" class="main_deer">
+    </section>
+    <div class="scrolling-text-container1">
+        <div class="scrolling-text-inner1" style="--marquee-speed: 50s; --direction:scroll-top" role="marquee">
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+            </div>
+
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+            </div>
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+            </div>
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                    <span>DESIGN & DEVELOPMENT </span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <section class="statistics">
+        <div class="title-statistics">
+            <h1>Ми створюємо дизайн, який відображає цінності вашого бренду та допомагає йому виділитися серед конкурентів</h1>
+        </div>
+        <div class="list-statistics">
+            <div class="item-statistics">
+                <h2>Команда</h2>
+                <h2>10+</h2>
+                <h2>професIоналIв</h2>
+            </div>
+            <div class="item-statistics">
+                <h2>БIЛЬШЕ</h2>
+                <h2>2 РОКIВ</h2>
+                <h2>НА РИНКУ</h2>
+            </div>
+            <div class="item-statistics">
+                <h2>виконано </h2>
+                <h2>7 000+</h2>
+                <h2 style="color: #81E50A;">ПРОЕКТIВ</h2>
+            </div>
+            <div class="item-statistics">
+                <h2>ЗАДОВОЛЕНI</h2>
+                <h2>2000+</h2>
+                <h2 style="color: #81E50A;">КЛIЕНТIВ</h2>
+            </div>
+        </div>
+    </section>
+    <section class="portfolio">
+        <img src="./assets/img/code background (6).png" alt="" srcset="" class="code-portfolio">
+        <div class="porfolio-item">
+            <div class="console" style="right: -30%; top: 0vw;">
+                <div class="console-text">
+                    <p id="text-container-1">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-5%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-1">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image">
+                <img src="./assets/img/portfolio/підсвітка (1).png" alt="" class="lightOut">
+                <img src="./assets/img/portfolio/laptop.png" alt="">
+            </div>
+            <div class="portfolio-info">
+                <div class="info-title">
+                    <div class="info-title-outline-top">ВЕБ-ДИЗАЙН</div>
+                    <h1 class="info-title-h1 glitch-web">ВЕБ-ДИЗАЙН</h1>
+                    <div class="info-title-outline-bottom">ВЕБ-ДИЗАЙН</div>
+                </div>
+                <p class="info-desc">Трафік заходить — сайт закохує з першого скролу.Ленди, преленди, багатосторінкові сайти — під твій продукт, оффер і гео.
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">ДІЗНАТИСЯ БІЛЬШЕ</button>
+                    <button class="btn">ДІЗНАТИСЯ БІЛЬШЕ</button>
+                    <button class="hover hover2">ДІЗНАТИСЯ БІЛЬШЕ</button>
+                </a>
+
+            </div>
+            <img src="./assets/img/portfolio/dora (14).png" alt="" class="lightWeb">
+        </div>
+        <div class="porfolio-item" style="margin: 0 auto;">
+            <div class="console" style="right: -18%; top: 0vw;">
+                <div class="console-text" >
+                    <p id="text-container-2">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-18%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-2">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image" style="display: flex; justify-content: end;   width: 50%;">
+              
+                <img src="./assets/img/portfolio/False.png" alt="" style="width: 50%; margin-left: auto;">
+            </div>
+            <div class="portfolio-info" style="margin-top: 5vw;">
+                <div class="info-title">
+                    <div class="info-title-outline-top">ГРАФIЧНИЙ ДИЗАЙН</div>
+                    <h1 class="info-title-h1 glitch-graph">ГРАФIЧНИЙ ДИЗАЙН</h1>
+                    <div class="info-title-outline-bottom">ГРАФIЧНИЙ ДИЗАЙН</div>
+                </div>
+                <p class="info-desc">Статика, логотипи, презентації — візуал, від якого не відвести очей.Фірмовий стиль, що потрапляє в серце твоєї аудиторії.
+
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">ПОКАЗАТИ РОБОТИ</button>
+                    <button class="btn">ПОКАЗАТИ РОБОТИ</button>
+                    <button class="hover hover2">ПОКАЗАТИ РОБОТИ</button>
+                </a>
+
+            </div>
+        </div>
+        <div class="porfolio-item" style="margin-left: auto;">
+            <div class="console" style="right: -6%; top: 0vw;">
+                <div class="console-text">
+                    <p id="text-container-3">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-31%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-3">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image" style="display: flex; justify-content: end;   width: 50%;">
+              
+                <img src="./assets/img/portfolio/motion.png" alt="" style="width: 50%; margin-left: auto;">
+            </div>
+            <div class="portfolio-info" style="margin-top: 5vw;">
+                <div class="info-title">
+                    <div class="info-title-outline-top">МОУШН-ДИЗАЙН</div>
+                    <h1 class="info-title-h1 glitch-motion">МОУШН-ДИЗАЙН</h1>
+                    <div class="info-title-outline-bottom">МОУШН-ДИЗАЙН</div>
+                </div>
+                <p class="info-desc">Відео, яке ловить увагу за 3 секунди.Креативи під гемблу, нутру, крипту, беттінг, товарку, інфобіз — ми знаємо, що працює у кожній вертикалі.
+
+
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">ДИВИТИСЬ ПРИКЛАДИ</button>
+                    <button class="btn">ДИВИТИСЬ ПРИКЛАДИ</button>
+                    <button class="hover hover2">ДИВИТИСЬ ПРИКЛАДИ</button>
+                </a>
+
+            </div>
+        </div>
+        <div class="porfolio-item" style="margin: 0 auto;position: relative;">
+            <img src="./assets/img/code background (6).png" alt="" srcset="" class="code-portfolio" style="top:-10%">
+            <img src="./assets/img/dora (16).png" alt="" srcset="" class="light-port">
+            <div class="console" style="right: -18%; top: 0vw;">
+                <div class="console-text">
+                    <p id="text-container-4">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-18%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-5">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image" style="display: flex; justify-content: end;   width: 50%;">
+              <img src="./assets/img/portfolio/підсвітка (3).png" alt="" class="lightContent">
+                <img src="./assets/img/portfolio/content.png" alt="" style="width: 50%; margin-left: auto;">
+            </div>
+            <div class="portfolio-info" style="margin-top: 5vw;">
+                <div class="info-title">
+                    <div class="info-title-outline-top" style="left: 65%;">КОНТЕНТ-ВЕДЕННЯ СТОРiНОК</div>
+                    <h1 class="info-title-h1 glitch-content">КОНТЕНТ-ВЕДЕННЯ СТОРiНОК</h1>
+                    <div class="info-title-outline-bottom" style="left: 35%;">КОНТЕНТ-ВЕДЕННЯ СТОРiНОК</div>
+                </div>
+                <p class="info-desc">Не просто "пости в Інсту", а контент, який веде до заявки.Знаємо, як говорити мовою твоїх клієнтів — і робимо це регулярно.
+
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">ДИВИТИСЬ ПРИКЛАДИ</button>
+                    <button class="btn">ДИВИТИСЬ ПРИКЛАДИ</button>
+                    <button class="hover hover2">ДИВИТИСЬ ПРИКЛАДИ</button>
+                </a>
+
+            </div>
+        </div>
+        <div class="porfolio-item " style="display: flex;align-items: center;">
+            <div class="console" style="right: -30%; top: 0vw;">
+                <div class="console-text">
+                    <p id="text-container-5">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-6%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-6">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image">
+                <img src="./assets/img/portfolio/підсвітка (1).png" alt="" class="lightOut">
+                <img src="./assets/img/portfolio/bot.png" alt="">
+            </div>
+            <div class="portfolio-info" style="margin-top: 5vw;">
+                <div class="info-title">
+                    <div class="info-title-outline-top">ТЕЛЕГРАМ-БОТИ</div>
+                    <h1 class="info-title-h1 glitch-telegram">ТЕЛЕГРАМ-БОТИ</h1>
+                    <div class="info-title-outline-bottom">ТЕЛЕГРАМ-БОТИ</div>
+                </div>
+                <p class="info-desc">Від автоприйому заявок до цілих CRM в Телеграмі.Автоматизуємо твої продажі та сапорт без зайвих слів.
+
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">ЗАМОВИТИ БОТА</button>
+                    <button class="btn">ЗАМОВИТИ БОТА</button>
+                    <button class="hover hover2">ЗАМОВИТИ БОТА</button>
+                </a>
+
+            </div>
+            <img src="./assets/img/portfolio/dora (14).png" alt="" class="lightWeb">
+        </div>
+
+        <div class="porfolio-item" style="margin: 0 auto; align-items: center;">
+            <div class="console" style="right: -18%; top: 0vw;">
+                <div class="console-text">
+                    <p id="text-container-6">
+                    </p>
+                </div>
+            </div>
+            <div class="console" style="left:-18%; top: 100%;">
+                <div class="console-text">
+                    <p id="version-status-container-7">
+                    </p>
+                </div>
+            </div>
+            <div class="portfolio-wrapper-image" style="display: flex; justify-content: end;   width: 100%;" >
+              
+                <img src="./assets/img/portfolio/dev-app.png" alt="" style="width: 100%; margin-left: auto;">
+            </div>
+            <div class="portfolio-info" style="margin-top: 5vw;">
+                <div class="info-title">
+                    <div class="info-title-outline-top">розробка додаткiв</div>
+                    <h1 class="info-title-h1 glitch-app">розробка додаткiв</h1>
+                    <div class="info-title-outline-bottom">розробка додаткiв</div>
+                </div>
+                <p class="info-desc">Від ідеї до функціонального додатку.Створюємо мобільні та веб-рішення, які працюють на результат.
+
+                </p>
+                <a href="" style="margin-left:auto ;">
+                    <button class="hover">СТВОРИТИ ДОДАТОК</button>
+                    <button class="btn">СТВОРИТИ ДОДАТОК</button>
+                    <button class="hover hover2">СТВОРИТИ ДОДАТОК</button>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <section class="comments">
+        <img src="./assets/img/dora (15).png" alt="" srcset="" class="light-comment">
+        <img src="./assets/img/code background (6).png" alt="" srcset="" class="code-comment">
+        <h1 class="comments-title">ЩО КАЖУТЬ ТI, ХТО ВЖЕ З НАМИ ПРАЦЮВАВ?</h1>
+        <div class="slider">
+            <div class="comments-slider">
+                <button class="previous-mark"> <img src="./assets/img/arrow.png" alt="" srcset=""></button>
+                <div class="slider-comments-track">
+                    <!-- First 4 photos -->
+                    <div class="slide-comments-set">
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-1.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-2.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-3.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-4.png">
+
+                            </div>
+                        </div>
+
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-5.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-6.png" alt="" srcset="">
+                            </div>
+                        </div>
+
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-7.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-8.png" alt="" srcset="">
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-9.png" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-10.png" alt="" srcset="">
+                            </div>
+                        </div>
+
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-11.png" alt="" srcset="">
+                            </div>
+
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-12.png" alt="" srcset="">
+                            </div>
+
+                        </div>
+
+               
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-13.png" alt="" srcset="">
+                            </div>
+
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-14.png" alt="" srcset="">
+                            </div>
+                        </div>
+
+
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-15.png" alt="" srcset="">
+                            </div>
+
+                        </div>
+                        <div class="comments-member">
+                            <div class="photo-square">
+                                <img src="./assets/img/comments/comment-16.png" alt="" srcset="">
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <button class="next-mark"><img src="./assets/img/arrow.png" alt="" srcset=""></button>
+            </div>
+            <div class="dots-comments">
+                <div class="dot-comments active"></div>
+                <div class="dot-comments"></div>
+                <div class="dot-comments"></div>
+                <div class="dot-comments"></div>
+            </div>
+        </div>
+        <a href="" style="margin: 0 auto ;">
+            <button class="hover">ХОЧУ ДО ВАС</button>
+            <button class="btn">ХОЧУ ДО ВАС</button>
+            <button class="hover hover2">ХОЧУ ДО ВАС</button>
+        </a>
+    </section>
+
+    <section class="form">
+
+        <img src="./assets/img/light-left-form.png" alt="" srcset="" class="light-form">
+        <div class="overlay" id="binary-overlay" style="">
+            <!-- Контейнери для бінарної анімації будуть згенеровані JavaScript -->
+        </div>
+        <div class="overlay2">
+            
+        </div>
+        <div class="deer-wrapper">
+            <img src="./assets/img/registr deer and numbers.png" alt="deer-form" srcset="">
+        </div>
+        <div class="form-wrapper">
+            <h2>РОЗКАЖiТЬ ПРО ВАШ ПРОeКТ- МИ РЕАЛIЗУeМО ЙОГО
+            </h2>
+            <form action="" id="form">
+                <input type="text" placeholder="Контактний телеграм">
+                <div class="input-wrapper" id="wrapper">
+                    <div class="mark" id="mark"> <span>
+                            < </span>
+                    </div>
+                    <div class="input"> Яка послуга вас цікавить?</div>
+                    <div class="dropdown-menu d-none" id="dropdown">
+                        <ul>
+                            <li>Веб-дизайн</li>
+                            <li>Графічний дизайн</li>
+                            <li>Моушн-дизайн</li>
+                            <li>Контент-ведення сторінок</li>
+                            <li>Телеграм-боти</li>
+                        </ul>
+                    </div>
+                </div>
+                <input type="text" placeholder="Ваш коментар (необов’язково):">
+                <input type="text" placeholder="Промокод:">
+            </form>
+            <a href="">
+                <button class="hover">ОТРИМАТИ ПОСЛУГУ</button>
+                <button class="btn">ОТРИМАТИ ПОСЛУГУ</button>
+                <button class="hover hover2">ОТРИМАТИ ПОСЛУГУ</button>
+            </a>
+        </div>
+    </section>
+    <div class="scrolling-text-container1">
+        <div class="scrolling-text-inner1" style="--marquee-speed: 50s; --direction:scroll-top" role="marquee">
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+            </div>
+
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+            </div>
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+            </div>
+            <div class="scrolling-text1">
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+
+                <div class="scrolling-text-item1">
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                    <span>OUR PRODUCTS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="product">
+        <img src="./assets/img/product/dora (12).png" alt="light" class="light-bottom">
+        <div class="product-title-container">
+            <h1 class="product-title"> НАШI ПРОДУКТИ</h1>
+        </div>
+        <div class="products-container">
+            <div class="uniqueizer product-item">
+                <div class="uniqueizer-title-container">
+                    <div class="uniqueizer-title-outline-top">УНIКАЛIЗАТОР</div>
+                    <h1 class="uniqueizer-title glitch-uniqueizer">УНIКАЛIЗАТОР</h1>
+                    <div class="uniqueizer-title-outline-bottom">УНIКАЛIЗАТОР</div>
+                </div>
+                <div class="uniqueizer-logo">
+                    <img src="./assets/img/product/sticker.png" alt="WILD UNIQ" srcset="">
+                </div>
+                <p class="description">
+                    Інструмент, який допомагає унікалізувати ваші креативи під будь-яку платформу.
+                </p>
+                <a href="">
+                    <button class="hover">УНIКАЛIЗУВАТИ ЗАРАЗ</button>
+                    <button class="btn">УНIКАЛIЗУВАТИ ЗАРАЗ</button>
+                    <button class="hover hover2">УНIКАЛIЗУВАТИ ЗАРАЗ</button>
+                </a>
+            </div>
+            <div class="generator product-item">
+                <div class="generator-title-container">
+                    <div class="generator-title-outline-top" style="left: 60%">універсальний бот wild creo</div>
+                    <h1 class="generator-title glitch-generator">універсальний бот wild creo</h1>
+                    <div class="generator-title-outline-bottom" style="left: 40%">універсальний бот wild creo</div>
+                </div>
+                <div class="uniqueizer-logo">
+                    <img src="./assets/img/product/sticker2.png" alt="WILD UNIQ" srcset="">
+                </div>
+                <p class="description">
+                    Швидке створення та налаштування білих сторінок для вашого трафіку.
+
+                </p>
+                <a href="">
+                    <button class="hover">Створити сторінку</button>
+                    <button class="btn" id="btn">Створити сторінку</button>
+                    <button class="hover hover2">Створити сторінку</button>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="team">
+        <div class="team-title-container">
+            <div class="team-title-outline-top">команда</div>
+            <h1 class="team-title glitch">команда</h1>
+            <div class="team-title-outline-bottom">команда</div>
+        </div>
+        <div class="slider">
+            <div class="team-slider">
+                <button class="previous"> <img src="./assets/img/arrow.png" alt="" srcset=""></button>
+                <div class="slider-track">
+                    <!-- First 4 photos -->
+                    <div class="slide-set">
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/3Y1A1103.JPG" alt="" srcset="">
+                                    <img src="./assets/img/team/3Y1A1108.JPG">
+                                </div>
+                                <div class="name">МИХАЙЛО —</div>
+                                <div class="role">HEAD OF DESIGN</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/3Y1A1291.JPG" alt="" srcset="">
+                                    <img src="./assets/img/team/3Y1A1293.JPG">
+                                </div>
+                                <div class="name">ЮЛЯ —</div>
+                                <div class="role">MOTION DESIGNER</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/3Y1A1111.JPG" alt="" srcset="">
+                                    <img src="./assets/img/team/3Y1A1112.JPG">
+                                </div>
+                                <div class="name">НАТАЛI —</div>
+                                <div class="role">HEAD OF WILD CREW</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/3Y1A1118.JPG">
+                                    <img src="./assets/img/team/3Y1A1117.JPG" alt="" srcset="">
+
+                                </div>
+                                <div class="name">ВАЛЕРIЯ —</div>
+                                <div class="role">MOTION DESIGNER</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Set 3: Next 4 photos -->
+                    <div class="slide-set">
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/comment-1.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ДЕНИС —</div>
+                                <div class="role">3D ARTIST</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">МАРIЯ —</div>
+                                <div class="role">CONTENT MANAGER</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ВIКТОР —</div>
+                                <div class="role">ART DIRECTOR</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">СОФIЯ —</div>
+                                <div class="role">COPYWRITER</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Set 4: Last 4 photos -->
+                    <div class="slide-set">
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ТАРАС —</div>
+                                <div class="role">PHOTOGRAPHER</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ОКСАНА —</div>
+                                <div class="role">MARKETING MANAGER</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ПАВЛО —</div>
+                                <div class="role">SENIOR DEVELOPER</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">КАТЕРИНА —</div>
+                                <div class="role">ILLUSTRATOR</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Set 2: Next 4 photos -->
+                    <div class="slide-set">
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">ОЛЕКСАНДР —</div>
+                                <div class="role">DEVELOPER</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">IРИНА —</div>
+                                <div class="role">UI | UX DESIGNER</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">МАКСИМ —</div>
+                                <div class="role">CREATIVE DIRECTOR</div>
+                            </div>
+                            <div class="team-member">
+                                <div class="photo-circle">
+                                    <img src="./assets/img/team/40.png" alt="" srcset="">
+                                    <img src="./assets/img/team/37.png">
+                                </div>
+                                <div class="name">АННА —</div>
+                                <div class="role">PROJECT MANAGER</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="next"><img src="./assets/img/arrow.png" alt="" srcset=""></button>
+            </div>
+            <div class="dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <div class="console">
+            <div class="console-text">
+                <p id="text-container">"name": [wild_creo_team]",<br>
+                    "type": [Innovation_Hub]
+                </p>
+            </div>
+        </div>
+        <img src="./assets/img/light-tea.png" class="light-team">
+    </section>
+    <footer>
+        <img src="./assets/img/light-footer.png" class="light-footer" alt="" srcset="">
+        <img src="./assets/img/WILD.png" alt="" srcset="" class="wild">
+        <div class="overlay-footer"></div>
+        <div class="logo-wild">
+            <img src="./assets/img/deer.png" alt="deer" class="deer" srcset="">
+            <img src="./assets/img/green.png" class="green">
+            <img src="./assets/img/white.png" alt="" class="white">
+        </div>
+        <h3 class="name-company">wild creo</h3>
+        <div class="slogan">
+            <h2>Креативимо. Розробляємо. Доставляємо.</h2>
+        </div>
+        <nav class="footer-menu SMN_effect-15">
+            <a href="">Головна</a>
+            <a href="">Послуги</a>
+            <a href="">Портфоліо</a>
+            <a href="">Відгуки</a>
+            <a href="">Контакти</a>
+        </nav>
+        <nav class="footer-menuMobile SMN_effect-15">
+            <div class="row">
+                <a href="">Головна</a>
+                <a href="">Послуги</a>
+            </div>
+            <div class="row">
+                <a href="">Портфоліо</a>
+                <a href="">Відгуки</a>
+            </div>
+            <div class="row">
+                <a href="">Контакти</a>
+            </div>
+        </nav>
+        <div class="social-link">
+            <a href="http://">
+                <div class="item-social"><img src="./assets/img/social-link/tg.svg" alt="" srcset=""></div>
+            </a>
+            <a href="http://">
+                <div class="item-social"><img src="./assets/img/social-link/youtube.svg" alt="" srcset=""></div>
+            </a>
+            <a href="http://">
+                <div class="item-social"><img src="./assets/img/social-link/inst.svg" alt="" srcset=""></div>
+            </a>
+            <a href="http://">
+                <div class="item-social"><img src="./assets/img/social-link/behance.svg" alt="" srcset=""></div>
+            </a>
+        </div>
+        <div class="sub">
+            <span>© 2025 Created by WildCreo™. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.btn');
+
+            buttons.forEach((btn) => {
+                const parent = btn.closest('a'); // або будь-який контейнер, де є btn + hover + hover2
+                const hover = parent.querySelector('.hover');
+                const hover2 = parent.querySelector('.hover2');
+
+                if (hover && hover2) {
+                    btn.addEventListener('mouseenter', () => {
+                        hover.classList.add('active');
+                        hover2.classList.add('active2');
+                    });
+
+                    btn.addEventListener('mouseleave', () => {
+                        hover.classList.remove('active');
+                        hover2.classList.remove('active2');
+                    });
+                }
+            });
+        });
+
+    </script>
+    <script src="./sripts/team-slider.js"></script>
+    <script src="./sripts/console.js"></script>
+    <script src="./sripts/form.js"></script>
+    <script src="./sripts/comments-slider.js"></script>
+   <script>
+       // Бінарна послідовність для повторення
+       const binarySequence = "0111001001101100";
+    
+    // Розширена конфігурація для контейнерів, включаючи швидкість прокрутки
+    const containerConfigs = [
+        { opacity: 1, fontSize: "3vw", height: "auto", blur: "0vw", glow: true, speed: "20s" },
+        { opacity: 0.3, fontSize: "2vw", height: "auto", blur: "0vw", glow: false, speed: "10s" },
+        { opacity: 1, fontSize: "3vw", height: "auto", blur: "0vw", glow: true, speed: "20s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "30vw", blur: "0.2vw", glow: false, speed: "10s" },
+        { opacity: 1, fontSize: "3vw", height: "30vw", blur: "0vw", glow: false, speed: "20s" },
+        { opacity: 0.5, fontSize: "2.4vw", height: "30vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.8, fontSize: "3vw", height: "30vw", blur: "0vw", glow: false, speed: "20s" },
+        { opacity: 0.4, fontSize: "4vw", height: "100vw", blur: "0vw", glow: false, speed: "20s" },
+        { opacity: 1, fontSize: "3vw", height: "auto", blur: "0vw", glow: true, speed: "20s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "100vw", blur: "0.2vw", glow: false, speed: "10s" },
+        { opacity: 0.7, fontSize: "2.4vw", height: "10vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.6, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "10s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.7, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "10s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.6, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "15s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.8, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "10s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "5vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.6, fontSize: "2.4vw", height: "10vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.3, fontSize: "2.4vw", height: "100vw", blur: "0.2vw", glow: false, speed: "20s" },
+        { opacity: 0.8, fontSize: "4vw", height: "100vw", blur: "0.1vw", glow: false, speed: "20s" }
+    ];
+    
+    // Функція для створення елемента з бінарними цифрами
+    function createBinaryItem() {
+        const item = document.createElement("div");
+        item.className = "scrolling-text-item";
+        
+        for (let char of binarySequence) {
+            const span = document.createElement("span");
+            span.textContent = char;
+            item.appendChild(span);
+        }
+        
+        return item;
+    }
+    
+    // Функція для створення контейнера прокрутки з оновленою конфігурацією
+    function createScrollingContainer(config) {
+        const container = document.createElement("div");
+        container.className = "scrolling-text-container";
+        container.style.opacity = config.opacity;
+        container.style.fontSize = config.fontSize;
+        
+        if (config.height !== "auto") {
+            container.style.height = config.height;
+            container.style.overflowY = "hidden";
+        }
+        
+        if (config.blur !== "0vw") {
+            container.style.filter = `blur(${config.blur})`;
+        }
+        
+        const inner = document.createElement("div");
+        inner.className = "scrolling-text-inner";
+        // Тепер використовуємо швидкість з конфігурації
+        inner.setAttribute("style", `--marquee-speed: ${config.speed}; --direction:scroll-left`);
+        inner.setAttribute("role", "marquee");
+        
+        // Створення трьох груп тексту, що прокручується
+        for (let i = 0; i < 3; i++) {
+            const textGroup = document.createElement("div");
+            textGroup.className = "scrolling-text";
+            
+            if (config.glow) {
+                textGroup.style.textShadow = "0 0 10px #86EF0A, 0 0 20px #86EF0A";
+            }
+            
+            // Додавання двох елементів з бінарними цифрами до кожної групи
+            textGroup.appendChild(createBinaryItem());
+            textGroup.appendChild(createBinaryItem());
+            
+            inner.appendChild(textGroup);
+        }
+        
+        container.appendChild(inner);
+        return container;
+    }
+    
+    // Отримання посилання на overlay
+    const overlay = document.getElementById("binary-overlay");
+    
+    // Створення всіх контейнерів на основі конфігурацій
+    containerConfigs.forEach(config => {
+        overlay.appendChild(createScrollingContainer(config));
+    });
+   </script>
+   <script src="./sripts/scrollnav.js"></script>
+</body>
+
+</html>

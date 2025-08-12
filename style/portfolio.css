@@ -1,0 +1,437 @@
+.portfolio {
+    display: flex;
+    flex-direction: column;
+    gap: 10vw;
+    padding: 5vw;
+    position: relative;
+
+    background-size: cover;
+}
+.code-portfolio{
+    position: absolute;
+    width: 100%;
+    top: 0%;
+    left: 0%;
+    z-index: -1;
+}
+.statistics{
+    display: flex;
+    flex-direction: column;
+    gap: 5vw;
+    padding: 5vw;
+}
+.title-statistics{
+    color:white;
+    margin: 0 auto;
+    text-align: center;
+    width: 80%;
+    font-family: var(--font-family);
+    font-size:1.4vw;
+    line-height: 3vw;
+}
+.list-statistics{
+    width: max-content;
+    margin: 0 auto;
+    display: flex;
+    gap: 3vw;
+}
+.item-statistics{
+    background-image: url('../assets/img/frame\ 1\ \(1\).png');
+    background-repeat: no-repeat;
+    padding: 3vw;
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    color: white;
+    width: 20vw;
+    text-align: center;
+    h2:first-child{
+        color: #81E50A;
+    }
+    h2:nth-child(2){
+        font-size: 2.5vw;
+    }
+    h2{
+    font-size: 1.8vw;
+    font-family: var(--font-family);
+    }
+}
+.porfolio-item{
+    position: relative;
+    width: 80%;
+    display: flex;
+    gap: 5vw;
+
+}
+.lightWeb{
+    position: absolute;
+    z-index: -1;
+    width: 100%!important;
+    top: -60%;
+    right: -35%;
+}
+.portfolio-wrapper-image{
+    width: 60%;
+    position: relative;
+    height: max-content;
+    img{
+        width: 100%;
+    }
+}
+.lightOut{
+    position: absolute;
+    z-index: -1;
+    width: 170%!important;
+    top: -100%;
+    left: -20%;
+}
+.lightContent{
+    position: absolute;
+    z-index: -1;
+    width: 200%!important;
+    top: -80%;
+    left: -20%;
+}
+.lightIpad{
+    position: absolute;
+    z-index: -1;
+    width: 200%!important;
+    top: -50%;
+    left: -40%;
+}
+.portfolio-info{
+
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 5vw;
+}
+.info-desc{
+    width: 100%;
+
+    color: white;
+    font-size: 1.5vw;
+    line-height: 3vw;
+    font-family: var(--font-family-secondary);
+}
+.info-title{
+    h1{
+        color:#81E50A;
+        width: max-content;
+     
+        font-size: var(--font-size);
+        font-family: var(--font-family);
+    }
+}
+.info-title{
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+
+}
+.info-title-h1 {
+    font-size: var( --font-size-title-block);
+    color: var(--main-color);
+    font-family: var(--font-family);
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+.info-title-outline-top {
+    filter: blur(1px);
+    position: absolute;
+    top: -1vw;
+    left: 50%;
+    transform: translate(-70%);
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    color: transparent;
+    margin-bottom: -2vw;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+.info-title-outline-bottom {
+    filter: blur(1px);
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translate(-30%);
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+
+
+
+.glitch-telegram {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-telegram::before,
+.glitch-telegram::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "ТЕЛЕГРАМ-БОТИ";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-telegram::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-telegram::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+
+/*Web*/
+
+
+.glitch-web {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-web::before,
+.glitch-web::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "ВЕБ-ДИЗАЙН";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-web::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-web::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+/*Graph*/
+.glitch-graph {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-graph::before,
+.glitch-graph::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "ГРАФIЧНИЙ ДИЗАЙН";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-graph::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-graph::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+/*MOTION*/
+.glitch-motion {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-motion::before,
+.glitch-motion::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "МОУШН-ДИЗАЙН";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-motion::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-motion::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+/*CONTENT*/
+.glitch-content {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-content::before,
+.glitch-content::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "КОНТЕНТ-ВЕДЕННЯ СТОРiНОК";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-content::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-content::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+/*APP*/
+.glitch-app {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-app::before,
+.glitch-app::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var(--font-size);
+    color: white;
+    content: "розробка додаткiв";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-app::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-app::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+

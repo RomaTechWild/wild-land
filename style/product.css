@@ -1,0 +1,321 @@
+.product {
+    display: flex;
+    flex-direction: column;
+    gap: 5vw;
+    padding: 5vw;
+    position: relative;
+    background-image: url('../assets/img/product/binary-bg.png');
+    background-size: cover;
+}
+.light-bottom{
+position: absolute;
+z-index: -1;
+pointer-events: none;
+left: 50%;
+transform: translate(-50%);
+width: 100%;
+}
+.product-title-container{
+    width: max-content;
+    margin: 0 auto;
+}
+.product-title{
+    width: max-content;
+    font-family: 'ReSquare-Bold';
+    font-size: var(--font-size);
+    color: white;
+}
+.products-container{
+    display: flex;
+    justify-content: space-between;
+}
+.product-item{
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 3vw;
+    a{
+    width: max-content;
+    position: relative;
+    margin:0 auto;
+    }
+}
+.uniqueizer-title-container {
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+}
+.uniqueizer-title {
+    font-size: var( --font-size-title-block);
+    color: var(--main-color);
+    font-family: var(--font-family);
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+.uniqueizer-title-outline-top {
+    filter: blur(1px);
+    position: absolute;
+    top: -1vw;
+    left: 50%;
+    transform: translate(-70%);
+    font-size: var( --font-size-title-block);
+    font-family: var(--font-family);
+    color: transparent;
+    margin-bottom: -2vw;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+.uniqueizer-title-outline-bottom {
+    filter: blur(1px);
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translate(-30%);
+    font-size: var( --font-size-title-block);
+    font-family: var(--font-family);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+.generator-title-container {
+    position: relative;
+    text-align: center;
+}
+.generator-title {
+    font-size: var( --font-size-title-block);
+    color: var(--main-color);
+    font-family: var(--font-family);
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+.generator-title-outline-top {
+    filter: blur(1px);
+    position: absolute;
+    top: -1vw;
+    left: 50%;
+    transform: translate(-70%);
+    font-size: var( --font-size-title-block);
+    font-family: var(--font-family);
+    color: transparent;
+    margin-bottom: -2vw;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+.generator-title-outline-bottom {
+    filter: blur(1px);
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translate(-30%);
+    font-size: var( --font-size-title-block);
+    font-family: var(--font-family);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+}
+.uniqueizer-logo{
+    width: 10vw;
+    margin: 3vw auto 0;
+    img{
+        width: 100%;
+    }
+}
+.generator-logo{
+    width: 10vw;
+    margin: 0 auto;
+    img{
+        width: 100%;
+    }
+}
+.description{
+    width: 50%;
+margin: 0 auto;
+word-wrap:keep-all;
+font-size: var(--font-size-p);
+line-height: 3vw;
+    font-family: var( --font-family-secondary);
+    color: white;
+}
+.hover{
+    position: absolute;
+    border-radius:0;
+    border: none;
+        padding: 1vw 1.5vw;
+        width: max-content;
+        height: max-content;
+        text-decoration: none;
+        font-size: 1.3vw;
+        clip-path: polygon(0 50%, 10% 100%, 100% 100%, 100% 50%, 90% 0, 0 0);       
+        font-size: var(--font-size-btn); 
+        font-family: var(--font-family-button);
+      background-color: #84ef0a56;
+      color: #010105;
+      z-index: -1;
+      left: 0;
+      transition: all 0.3s ease;
+ 
+}
+.hover2{
+
+}
+.hover2.active2 {
+    transform: translate(.5vw,-.8vw);
+    transition: all 0.3s ease;
+
+}
+.btn{
+    border-radius:0;
+    border: none;
+    position: relative;
+        padding: 1vw 1.5vw;
+        width: max-content;
+        height: max-content;
+        text-decoration: none;
+        font-size: 1.3vw;
+        clip-path: polygon(0 50%, 10% 100%, 100% 100%, 100% 50%, 90% 0, 0 0);       
+        font-size: var(--font-size-btn); 
+        font-family: var(--font-family-button);
+    background-color: #86EF0A;
+      color: #010105;
+      z-index: 1;
+      cursor: pointer;
+      transition: 2s;
+
+}
+.hover.active {
+    transform: translate(-.5vw,.8vw);
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #86EF0A;
+    clip-path: polygon(0 50%, 10% 100%, 100% 100%, 100% 50%, 90% 0, 0 0);
+    transition: top 0.3s ease; /* Додаємо анімацію переходу */
+    z-index: -1;
+}
+
+.btn:hover::before {
+    clip-path: polygon(0 60%, 10% 110%, 100% 110%, 100% 60%, 90% 10%, 0 10%);
+}
+.btn::after{
+    border-radius:0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none;
+        padding: 1vw 1.5vw;
+        width: 100%;
+        height: 100%;
+        text-decoration: none;
+        font-size: 1.3vw;
+        clip-path: polygon(0 50%, 10% 100%, 100% 100%, 100% 50%, 90% 0, 0 0);       
+        font-size: var(--font-size-btn); 
+        font-family: var(--font-family-button);
+      background-color: #86EF0A;
+      color: #010105;
+      cursor: pointer;
+
+}
+
+.glitch-uniqueizer {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-uniqueizer::before,
+.glitch-uniqueizer::after {
+    padding: 2vw;
+    font-family: var(--font-family)!important;
+    font-size: var( --font-size-title-block);
+    color: white;
+    content: "унікалізатор";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    top: 0;
+}
+
+.glitch-uniqueizer::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-uniqueizer::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+.glitch-generator {
+    font-family: var(--font-family);
+    position: relative;
+    padding: 2vw;
+}
+
+.glitch-generator::before,
+.glitch-generator::after {
+    padding: 2vw 0;
+    font-family: var(--font-family)!important;
+    font-size: var( --font-size-title-block);
+    color: white;
+    content: "універсальний бот wild creo";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+}
+
+.glitch-generator::before {
+    left: 3px;
+    text-shadow: -1vw 0 red;
+    animation-name: glitch-animation-1;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}
+
+.glitch-generator::after {
+    left: -3px;
+    text-shadow: -1vw 0 blue;
+    animation-name: glitch-animation-2;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: reverse-alternate;
+}

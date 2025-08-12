@@ -1,0 +1,319 @@
+.main-block{
+    position: relative;
+    height: 100svh;
+}
+.code_main{
+    position: absolute;
+    width: 90%;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%);
+    pointer-events: none;
+    z-index: -1;
+ 
+}
+.light-top-main{
+    position: absolute;
+    width: 90%;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%);
+    pointer-events: none;
+    z-index: -1;
+}
+.waves-main{
+    position: absolute;
+    width: 100%;
+    left: 50%;
+    transform: translate(-50%);
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    padding: 0vw 6vw;
+    font-size: var(--font-size-btn);
+
+
+
+    a {
+        color: #86EF0A;
+        text-decoration: none;
+    }
+
+    .helper {
+        display: flex;
+        align-items: center;
+        gap: 5vw;
+        color: #86EF0A;
+
+        span {
+            cursor: pointer;
+            font-family: var(--font-family-secondary);
+        }
+    }
+
+    button {
+        padding: 1vw 3vw;
+        font-family: var(--font-family);
+        font-size: var(--font-size-btn);
+        border: none;
+        outline: none;
+        cursor: pointer;
+        background-image: url('../assets/img/button.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-color: transparent;
+        color: #86EF0A;
+    }
+
+    .wrapper-logo {
+        width: 15vw;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    nav {
+        display: flex;
+        height: 100%;
+        font-family: var(--font-family-secondary);
+        align-items: center;
+        gap: 3vw;
+        position: relative;
+
+    }
+
+    .line {
+        position: absolute;
+        z-index: 2;
+        bottom: -2.9vw;
+
+        transform: translate(-50%) rotate(45deg);
+        background-color: transparent;
+        width: 1.5vw;
+        height: 1.5vw;
+        border-top: .12vw solid #86EF0A;
+        border-left: .12vw solid #86EF0A;
+
+
+    }
+}
+
+header::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    content: '';
+    height: .1vw;
+    background-color: #86EF0A;
+    width: 100%;
+    mask-image: linear-gradient(to right,
+            black 0%,
+            black calc(50% - 1vw),
+            transparent calc(50% - 1vw),
+            transparent calc(50% + 1vw),
+            black calc(50% + 1vw),
+            black 100%);
+    mask-image: var(--mask-position);
+
+    transition: mask-image 0.4s ease;
+}
+
+header nav a.active {
+    font-weight: bold;
+}
+.title-creo{
+    color: white;
+    font-family: var(--font-family);
+    font-size: 10vw;
+    width: max-content;
+    margin: 0 auto;
+    span{
+        color: #86EF0A;
+    }
+}
+.main_deer{
+    position: absolute;
+    bottom: -17%;
+    left: 50%;
+    transform: translate(-50%);
+    height: 118svh;
+    pointer-events: none;
+}
+
+.item1 {
+    position: absolute;
+    top: -31%;
+    left: 2%;
+    rotate: -15deg;
+}
+.item9 {
+    position: absolute;
+    top: -12%;
+    left: -1%;
+    rotate:-15deg;
+}
+.item5 {
+    position: absolute;
+    top: -13%;
+    left: 24.5%;
+    rotate: 5deg;
+}
+.item8 {
+    position: absolute;
+    top: -36.5%;
+    left: 22.5%;
+    rotate: 10deg;
+}
+.item3 {
+    position: absolute;
+    top: -54.5%;
+    left: 25.5%;
+    rotate: 10deg;
+}
+.item6 {
+    position: absolute;
+    top: -25.5%;
+    left: 43.5%;
+    rotate: 10deg;
+}
+.item2 {
+    position: absolute;
+    top: -15.5%;
+    left: 54%;
+    rotate: .5deg;
+}
+
+.item4 {
+    position: absolute;
+    top: -34.4%;
+    left: 55.5%;
+    rotate: .5deg;
+}
+.item7 {
+    position: absolute;
+    top: -53.4%;
+    left: 62.5%;
+    rotate: .5deg;
+}
+.item11 {
+    position: absolute;
+    top: -2%;
+    left: 80.5%;
+    rotate: 4deg;
+}
+.item10 {
+    position: absolute;
+    top: -30%;
+    left: 80.5%;
+    rotate: 45deg;
+}
+
+
+
+.main-info{
+    position: relative;
+    height: 100%;
+}
+.our-work {
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    gap: 8vw;
+    justify-content: space-between;
+    perspective: 1000px;
+    z-index: 0;
+}
+
+/* Style for left side blocks */
+.left-work {
+    display: flex;
+    flex-direction: row;
+    /* Horizontal layout */
+    gap: 1vw;
+    transform: perspective(1000px) rotateY(10deg);
+    transform-origin: left center;
+    align-items: flex-start;
+    /* Align items to the top by default */
+}
+
+/* Make first block in left section lower than second */
+.left-work .work-block:first-child {
+    margin-top: 3vw;
+    /* Push it down */
+    rotate: -5deg;
+
+}
+
+/* Style for right side blocks */
+.right-work {
+    display: flex;
+    flex-direction: row;
+    /* Horizontal layout */
+    gap: 1vw;
+    transform: perspective(1000px) rotateY(-10deg);
+    transform-origin: right center;
+    align-items: flex-start;
+
+    /* Align items to the top by default */
+}
+
+/* Make last block in right section lower than first */
+.right-work .work-block:last-child {
+    margin-top: 3vw;
+    /* Push it down */
+    rotate: 5deg;
+}
+
+/* Optional: Add some hover effects for interactivity */
+.left-work .work-block:hover,
+.right-work .work-block:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+.right-work .work-block:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+/* General styling for work blocks */
+.work-block {
+    width: 16vw;
+    border: .1vw solid #81E50A;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 1vw;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.work-block img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1vw;
+    cursor: pointer;
+
+}
+.item-info {
+    font-family: 'ReSquare';
+    font-weight: 700;
+    font-size: 1.6vw;
+    line-height: 100%;
+    letter-spacing: 0%;
+    width: max-content;
+    padding: .8vw;
+    border: .2vw solid white;
+    border-radius: 1vw;
+    text-transform: uppercase;
+    color: white;
+}

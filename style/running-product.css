@@ -1,0 +1,59 @@
+    /* Container styles */
+    body {
+        margin: 0;
+    }
+
+    .scrolling-text-container1 {
+        background-color: #69AC01;
+        overflow: hidden;
+        font-size: var( --font-family);
+    }
+
+    .scrolling-text-inner1 {
+        display: flex;
+        white-space: nowrap;
+    }
+
+    .scrolling-text1 {
+        display: flex;
+        background-color: #69AC01;
+        color: white;
+    }
+
+    .scrolling-text-item1 {
+        display: flex;
+        align-items: center;
+
+    }
+
+    .img-small {
+        width: 1vw;
+    }
+
+    .img-big {
+        width: 5vw;
+    }
+
+    .scrolling-text-item1  span{
+        font-family: var( --font-family)!important;
+        padding:.5vw 2vw;
+        font-size: 1.5vw;
+    }
+    .scrolling-text-item1  span:first-child{
+    
+    }
+
+    .scrolling-text-inner1>div {
+        animation: var(--direction) var(--marquee-speed) linear infinite;
+    }
+
+    @keyframes scroll-top {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(0%);
+        }
+    }
+

@@ -1,0 +1,258 @@
+.team {
+    display: flex;
+    flex-direction: column;
+    gap: 5vw;
+    padding: 5vw 2vw;
+    position: relative;
+}
+
+.light-team {
+    width: 100%;
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: -2;
+}
+
+.team-title-container {
+    position: relative;
+    text-align: center;
+}
+
+.team-title {
+    font-size: var(--font-size);
+    color: var(--main-color);
+    font-family: var(--font-family);
+    width: max-content;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.team-title-outline-top {
+    filter: blur(1px);
+    position: absolute;
+    top: -1vw;
+    left: 50%;
+    transform: translate(-70%);
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    color: transparent;
+    margin-bottom: -2vw;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+.team-title-outline-bottom {
+    filter: blur(1px);
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translate(-30%);
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--dark-color);
+    text-stroke: 1px var(--dark-color);
+    width: max-content;
+    pointer-events: none;
+}
+
+
+
+
+.team-slider {
+    display: flex;
+    width: 100%;
+}
+
+.slider-track {
+    display: flex;
+    gap: 10vw;
+    padding: 0 3vw;
+    width: 100%;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+.photo-circle {
+    width: 18vw;
+    height: 18vw;
+
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    position: relative;
+}
+
+
+.photo-circle img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.photo-circle img:nth-child(1) {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.photo-circle img:nth-child(2) {
+    opacity: 0;
+    height: 100%;
+    transform: scale(1.2);
+}
+
+.photo-circle:hover img:nth-child(1) {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.photo-circle:hover img:nth-child(2) {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.slide-set {
+    display: flex;
+    margin: 0 auto;
+    gap: 3.9vw;
+    justify-content: space-between;
+    width: 100vw;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 3.9vw;
+}
+
+.name {
+    font-size: 1.8vw;
+    width: max-content;
+    margin: 3vw auto 1vw;
+    color: white;
+    font-family: var(--font-family);
+}
+
+.role {
+    font-size: 1.8vw;
+    width: max-content;
+    margin: 0 auto;
+    color: white;
+    font-family: var(--font-family);
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+}
+
+.team {
+    button {
+        height: max-content;
+        width: 3vw;
+        background-color: transparent;
+        outline: none;
+        margin: auto 0;
+        border: none;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .glitch {
+        font-family: var(--font-family);
+        position: relative;
+        padding: 2vw;
+    }
+
+    .glitch::before,
+    .glitch::after {
+        padding: 2vw;
+        font-family: var(--font-family)!important;
+        font-size: var(--font-size);
+        color: white;
+        content: "команда";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+
+        overflow: hidden;
+        top: 0;
+    }
+
+    .glitch::before {
+        left: 3px;
+        text-shadow: -1vw 0 red;
+        animation-name: glitch-animation-1;
+        animation-duration: 3s;
+        animation-timing-function: linear;
+        animation-delay: 0s;
+        animation-iteration-count: infinite;
+        animation-direction: reverse-alternate;
+    }
+
+    .glitch::after {
+        left: -3px;
+        text-shadow: -1vw 0 blue;
+        animation-name: glitch-animation-2;
+        animation-duration: 3s;
+        animation-timing-function: linear;
+        animation-delay: 0s;
+        animation-iteration-count: infinite;
+        animation-direction: reverse-alternate;
+    }
+}
+
+.next {
+    img {
+        transform: rotate(180deg);
+    }
+}
+
+.dots {
+    display: flex;
+    flex-direction: row;
+    gap: 1vw;
+    width: max-content;
+    margin: 3vw auto 0;
+}
+
+.dot {
+    width: 1vw;
+    height: 1vw;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dot.active {
+    background-color: var(--main-color);
+}
+
+.console {
+    position: absolute;
+    top: 3vw;
+    width: max-content;
+    right: 2%;
+}
+
+.console-text {
+    color: rgba(255, 255, 255, 0.313);
+    color: #9cfb033e;
+    font-family: 'VT';
+    font-size: 1.5vw;
+    line-height: 1.8vw;
+
+}
+
+

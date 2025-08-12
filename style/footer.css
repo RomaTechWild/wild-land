@@ -1,0 +1,210 @@
+footer {
+    display: flex;
+    gap: 5vh;
+    flex-direction: column;
+    width: 100%;
+    font-family: 'Actay';
+    position: relative;
+    overflow: hidden;
+
+}
+
+.light-footer{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%);
+    width: 100vw;
+    z-index:var(--zIndex-img);
+}
+.wild{
+    width: 70vw;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+    filter: blur(2px);
+    z-index:var(--zIndex-img);
+}
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0000003D;
+    background-image: url('../assets/img/cyber\ waves\ \(2\).png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(2px);
+    z-index:var(--zIndex-img);
+}
+
+.logo-wild{
+    margin: 5vh auto 5vh;
+    width: 12vh;
+    position: relative;
+    perspective: 1000px;
+    img{
+        position: absolute;
+    }
+}
+.deer{
+    width: 100%;
+    height: auto;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+.white{
+    width: 80%;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%,20%);
+    animation: rotateWhite 8s ease-in-out infinite;
+    animation-delay: 1.5s;
+    transform-style: preserve-3d;
+
+    z-index: -1;
+}
+.green{
+    width: 80%;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%,0%);
+    animation: rotateGreen 8s ease-in-out infinite;
+    transform-style: preserve-3d;
+
+    z-index: -1;
+}
+@keyframes rotateGreen {
+    0% {
+        transform: translate(-50%, 0%) rotateY(0deg);
+    }
+    50% {
+        transform: translate(-50%, 0%) rotateY(180deg);
+    }
+    100% {
+        transform: translate(-50%, 0%) rotateY(360deg);
+    }
+}
+
+@keyframes rotateWhite {
+    0% {
+        transform: translate(-50%, 20%) rotateY(0deg);
+    }
+    50% {
+        transform: translate(-50%, 20%) rotateY(180deg);
+    }
+    100% {
+        transform: translate(-50%, 20%) rotateY(360deg);
+    }
+}
+.name-company{
+    margin: 0 auto;
+    width: max-content;
+    font-family: 'ReSquare-Bold';
+    font-size: 2vw;
+    color: white;
+}
+.slogan{
+    font-family: 'Actay';
+    width: max-content;
+    margin: 0 auto;
+    color: white;
+    font-size: 1vw;
+}
+.footer-menu{
+    display: flex;
+    gap: 6vw;
+    width: max-content;
+    margin: 0 auto;
+    a{
+        color: #86EF0A;
+
+        font-family: 'Actay';
+        font-size: 1.3vw;
+    }
+}
+.footer-menuMobile{
+display: none;
+}
+.social-link{
+    display: flex;
+    gap: 2vw;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.footer-menu a{
+    text-decoration: none;
+}
+.item-social{
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    width: 4vw;
+    height: 4vw;
+    border-radius:50% ;
+    background: #82e50a3c;
+    img{
+        width: 2vw;
+    }
+
+}
+  /* Spark effect */
+  .item-social::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(129, 229, 10, 0.4), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+.item-social:hover::before {
+    left: 100%;
+    transition: 0.5s;
+}
+.sub{
+    width: max-content;
+    margin: 0 auto;
+    color: white;
+    font-size: 1vw;
+}
+.SMN_effect-15 a:before, .SMN_effect-15 a:after {
+	display: inline-block;
+	opacity: 0;
+	-webkit-transition: -webkit-transform 0.3s, opacity 0.2s;
+	-moz-transition: -moz-transform 0.3s, opacity 0.2s;
+	transition: transform 0.3s, opacity 0.2s;
+}
+
+.SMN_effect-15 a:before {
+	margin-right: 10px;
+	content: '[';
+	-webkit-transform: translateX(20px);
+	-moz-transform: translateX(20px);
+	transform: translateX(20px);
+}
+
+.SMN_effect-15 a:after {
+	margin-left: 10px;
+	content: ']';
+	-webkit-transform: translateX(-20px);
+	-moz-transform: translateX(-20px);
+	transform: translateX(-20px);
+}
+
+.SMN_effect-15 a:hover:before, .SMN_effect-15 a:hover:after, .SMN_effect-15 a:focus:before, .SMN_effect-15 a:focus:after {
+	opacity: 1;
+	-webkit-transform: translateX(0px);
+	-moz-transform: translateX(0px);
+	transform: translateX(0px);
+}
